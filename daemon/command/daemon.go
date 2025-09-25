@@ -663,6 +663,10 @@ func loadDaemonCliConfig(opts *daemonOptions) (*config.Config, error) {
 		return nil, err
 	}
 
+	if err := disableC8dSnapshotterOnUsernsRemap(conf); err != nil {
+		return nil, err
+	}
+
 	return conf, nil
 }
 
