@@ -9,6 +9,7 @@ import (
 	"os"
 	"path/filepath"
 	"runtime"
+	"slices"
 	"sort"
 	"strings"
 	"sync"
@@ -66,6 +67,14 @@ import (
 	"go.opentelemetry.io/otel/sdk/resource"
 	"tags.cncf.io/container-device-interface/pkg/cdi"
 )
+
+// strongTLSCiphers defines a secure, modern set of TLS cipher suites for use by the daemon.
+var strongTLSCiphers = []uint16{
+	tls.TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384,
+	tls.TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384,
+	tls.TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256,
+	tls.TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256,
+}
 
 // DaemonCli represents the daemon CLI.
 type DaemonCli struct {
@@ -776,6 +785,9 @@ func newAPIServerTLSConfig(config *config.Config) (*tls.Config, error) {
 			ExclusiveRootPools: true,
 			ClientAuth:         clientAuth,
 		})
+		if config.EnforceStrongTLSCiphers {
+			tlsConfig.CipherSuites = slices.Clone(strongTLSCiphers)
+		}
 		if err != nil {
 			return nil, errors.Wrap(err, "invalid TLS configuration")
 		}

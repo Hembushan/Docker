@@ -196,6 +196,10 @@ type CommonConfig struct {
 	// deserialization without the full struct.
 	TLSOptions
 
+	// EnforceStrongTLSCiphers, when set to true, restricts the set of allowed TLS cipher suites
+	// to a secure, modern subset, disabling known weak ciphers.
+	EnforceStrongTLSCiphers bool `json:"enforce-strong-tls-ciphers,omitempty"`
+
 	// SwarmDefaultAdvertiseAddr is the default host/IP or network interface
 	// to use if a wildcard address is specified in the ListenAddr value
 	// given to the /swarm/init endpoint and no advertise address is
