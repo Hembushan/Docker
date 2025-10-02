@@ -74,6 +74,8 @@ func installCommonConfigFlags(conf *config.Config, flags *pflag.FlagSet) error {
 
 	flags.Var(opts.NewNamedListOptsRef("cdi-spec-dirs", &conf.CDISpecDirs, nil), "cdi-spec-dir", "CDI specification directories to use")
 
+	flags.BoolVar(&conf.EnforceStrongTLSCiphers, "enforce-strong-tls-ciphers", false, "Enforce the use of strong TLS ciphers for the daemon")
+
 	// Deprecated flags / options
 
 	flags.BoolVarP(&conf.AutoRestart, "restart", "r", true, "--restart on the daemon has been deprecated in favor of --restart policies on docker run")
